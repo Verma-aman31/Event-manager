@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-3">Transactions</h3>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Membership</th>
+            <th>Type</th>
+            <th>Months</th>
+            <th class="text-end">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+          <tr>
+            <td>{{ t.created_at }}</td>
+            <td><a href="/memberships/{{ t.membership.membership_number }}/">{{ t.membership.membership_number }}</a></td>
+            <td>{{ t.transaction_type }}</td>
+            <td>{{ t.months_delta }}</td>
+            <td class="text-end">{{ t.amount }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-center text-muted">No transactions yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">Membership {{ membership.membership_number }}</h3>
+        <p class="mb-1"><strong>{{ membership.member_name }}</strong></p>
+        <p class="text-muted">Status: <span class="badge bg-secondary">{{ membership.status }}</span></p>
+        <div class="row">
+          <div class="col-md-6">Term: {{ membership.plan_term_months }} months</div>
+          <div class="col-md-6">Start: {{ membership.start_date }} | End: {{ membership.end_date }}</div>
+        </div>
+        <hr>
+        <p>Email: {{ membership.email }}<br>Phone: {{ membership.phone }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

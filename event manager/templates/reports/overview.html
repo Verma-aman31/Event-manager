@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <div class="display-6">{{ totals.active }}</div>
+        <div class="text-muted">Active</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <div class="display-6">{{ totals.expired }}</div>
+        <div class="text-muted">Expired</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <div class="display-6">{{ totals.cancelled }}</div>
+        <div class="text-muted">Cancelled</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <div class="display-6">{{ totals.expiring_soon }}</div>
+        <div class="text-muted">Expiring soon (30d)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if expiring %}
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Expiring within 30 days</h5>
+    <ul class="list-group">
+      {% for m in expiring %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="/memberships/{{ m.membership_number }}/">{{ m.member_name }}</a>
+        <span class="badge bg-warning text-dark">{{ m.end_date }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+

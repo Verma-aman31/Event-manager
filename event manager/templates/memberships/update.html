@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h3 class="mb-3">Update Membership</h3>
+        <form class="row g-3" method="get">
+          <div class="col-md-8">
+            <label class="form-label">Membership Number</label>
+            <input class="form-control" type="text" name="membership_number" value="{{ request.GET.membership_number }}" required>
+          </div>
+          <div class="col-md-4 align-self-end">
+            <button class="btn btn-secondary w-100" type="submit">Find</button>
+          </div>
+        </form>
+        {% if not membership and request.GET.membership_number %}
+          <div class="alert alert-warning mt-3">Membership not found</div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if membership %}
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h5 class="card-title mb-0">{{ membership.member_name }}</h5>
+            <small class="text-muted">{{ membership.membership_number }}</small>
+          </div>
+          <span class="badge bg-info text-dark">{{ membership.status }}</span>
+        </div>
+        <p class="mt-2 mb-4">Start: {{ membership.start_date }} · End: {{ membership.end_date }}</p>
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          <input type="hidden" name="membership_number" value="{{ membership.membership_number }}">
+          <div class="col-12">
+            <label class="form-label">Extend By</label>
+            <div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="months" value="6" checked>
+                <label class="form-check-label">6 months</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="months" value="12">
+                <label class="form-check-label">1 year</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="months" value="24">
+                <label class="form-check-label">2 years</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" type="submit" name="action" value="extend">Extend</button>
+            <button class="btn btn-outline-danger" type="submit" name="action" value="cancel">Cancel Membership</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
